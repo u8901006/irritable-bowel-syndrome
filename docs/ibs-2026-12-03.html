@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>IBS 文獻日報 · 2026年12月3日（週四）</title>
+<meta name="description" content="腸躁症（IBS）每日研究文獻自動摘要報告 - 2026年12月3日">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --surface: #fffaf2;
+    --line: #d8c5ab;
+    --text: #2b2118;
+    --muted: #766453;
+    --accent: #8c4f2b;
+    --accent-soft: #ead2bf;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%);
+    color: var(--text);
+    font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; }
+  .header { text-align: center; margin-bottom: 40px; animation: fadeDown 0.6s ease; }
+  .logo { font-size: 52px; margin-bottom: 12px; }
+  h1 { font-size: 26px; color: var(--text); margin-bottom: 4px; font-weight: 700; }
+  .date-line { color: var(--accent); font-size: 15px; font-weight: 500; }
+  .report-meta { display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+  .section { margin-bottom: 48px; animation: fadeUp 0.6s ease both; }
+  .section-title {
+    font-size: 18px; font-weight: 700; color: var(--accent);
+    padding-bottom: 10px; margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px; margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(61,36,15,0.06);
+    animation: fadeUp 0.6s ease both;
+  }
+  .summary-card p { font-size: 15px; line-height: 1.8; }
+
+  .paper-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; padding: 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(61,36,15,0.06);
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(61,36,15,0.1); }
+  .top-pick { border-left: 4px solid var(--accent); }
+  .other-paper { border-left: 4px solid var(--line); }
+
+  .paper-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .rank-badge {
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px;
+  }
+  .journal-badge {
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500;
+    padding: 2px 10px; border-radius: 20px;
+  }
+  .utility-badge {
+    color: #fff; font-size: 11px; font-weight: 600;
+    padding: 2px 10px; border-radius: 20px;
+  }
+
+  .paper-title-zh { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.5; }
+  .paper-title-en { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-style: italic; line-height: 1.4; }
+  .one-liner { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pico-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; }
+  .pico-label {
+    background: var(--accent); color: #fff; font-weight: 700;
+    min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+    flex-shrink: 0;
+  }
+  .pico-text { line-height: 1.5; }
+
+  .utility-reason { font-size: 13px; color: var(--muted); margin-bottom: 12px; padding: 8px 12px; background: rgba(140,79,43,0.05); border-radius: 8px; }
+
+  .paper-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tag {
+    background: rgba(140,79,43,0.08); color: var(--accent); font-size: 12px;
+    padding: 2px 10px; border-radius: 12px; font-weight: 500;
+  }
+
+  .paper-link {
+    display: inline-block; color: var(--accent); font-size: 13px;
+    text-decoration: none; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .paper-link:hover { color: var(--text); }
+
+  .topic-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .topic-name { min-width: 140px; font-size: 13px; text-align: right; color: var(--muted); }
+  .topic-bar-container { flex: 1; height: 20px; background: rgba(140,79,43,0.08); border-radius: 10px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 10px; transition: width 0.6s ease; }
+  .topic-count { min-width: 24px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+  .keywords-section { text-align: center; }
+  .keyword-chip {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: 13px; padding: 4px 14px; border-radius: 20px;
+    margin: 4px; font-weight: 500;
+  }
+
+  .footer {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--line); text-align: center;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .footer-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 8px 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; transition: all 0.2s;
+  }
+  .footer-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .footer-text { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .footer-text a { color: var(--muted); text-decoration: none; }
+  .footer-text a:hover { color: var(--accent); }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 600px) {
+    .container { padding: 40px 16px 24px; }
+    .pico-grid { grid-template-columns: 1fr; }
+    .topic-name { min-width: 100px; font-size: 12px; }
+    .footer-links { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo">🫁</div>
+    <h1>IBS 文獻日報</h1>
+    <p class="date-line">2026年12月3日（週四）</p>
+    <div class="report-meta">
+      <span>📊 13 篇文獻</span>
+      <span>⭐ TOP 8 篇精選</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">📋 每日趨勢總結</div>
+    <div class="summary-card">
+      <p>今日文獻涵蓋 IBS 多元面向：(1) 腸腦軸互動在青少年纖維肌痛症合併 DGBI 高達 76%，提示多學科整合照護重要性；(2) 抑鬱症診斷多先於 IBS（65-73%），支持亞型特定篩檢；(3) 每日壓力與症狀雙向關聯在下午至傍晚最明顯，支持當下壓力管理介入；(4) 低 FODMAP 與利福昔明對 IBS-D 療效相當，但微生物群預測指標截然不同，邁向精準醫療；(5) 丁酸鹽合棕櫚酸乙醇胺改善症狀且調節微生物功能代謝而不改變菌群組成；(6) IgG 引導排除飲食、針灸、個體化心理療法（EMDR/腸導向催眠）、坦納帕羅及疾病負擔指數開發等提供多元療法選項與評估工具。整體趨勢指向機制導向、個體化、多模態整合照護。</p>
+    </div>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">⭐ TOP 精選論文</div>
+    
+    <article class="paper-card top-pick" style="animation-delay:0.1s">
+      <div class="paper-header">
+        <span class="rank-badge">#1</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h3 class="paper-title-zh">青少年纖維肌痛症中的腸腦互動障礙：盛行率、臨床特徵與管理的單一中心隊列研究</h3>
+      <p class="paper-title-en">Disorders of Gut-Brain Interaction in Juvenile Fibromyalgia Syndrome: Prevalence, Clinical Characteristics, and Management in a Single-Center Cohort Study</p>
+      <p class="one-liner">76% 青少年纖維肌痛症患者合併至少一種 DGBI（功能性消化不良 63%、IBS 38%），且合併 DGBI 與更嚴重廣泛性疼痛、較低 BMI 及日常功能受限相關，強調多學科整合照護必要性。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">63 例青少年纖維肌痛症患者（平均 16.9 歲，87% 女性），2024/3-2025/10 於 Gaslini Institute 追蹤</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">觀察性研究，依 Rome IV 標準由兒童胃腸科醫師診斷 DGBI</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">合併 DGBI 組 vs. 無 DGBI 組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">DGBI 盛行率、臨床特徵、WPI 評分關聯、BMI Z-score、日常活動限制比例</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>首次系統量化 JFS 合併 DGBI 高盛行率與臨床影響，直接改變臨床篩檢與多學科轉診實務，樣本雖小但現實世界數據具高參考價值。</p>
+      <div class="paper-tags"><span class="tag">Gut-Brain Axis</span><span class="tag">Pediatric IBS</span><span class="tag">Comorbidity</span><span class="tag">Fibromyalgia</span><span class="tag">Rome IV</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42744395/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.16s">
+      <div class="paper-header">
+        <span class="rank-badge">#2</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h3 class="paper-title-zh">利用電子健康紀錄探討抑鬱症與胃腸疾病的亞型依賴性時間方向性：回顧性隊列研究</h3>
+      <p class="paper-title-en">Leveraging electronic health records for subtype-dependent directionality in depression and gastrointestinal disease: a retrospective cohort study</p>
+      <p class="one-liner">跨兩大資料庫（All of Us、UCHDW）重現發現：抑鬱症診斷先於 IBS（65-73%）、UC 為中間、克隆氏症多為 GI 先診斷；抗憂鬱劑使用與後續 GI 疾病風險降低相關，支持亞型特定篩檢與整合照護。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">抑鬱症與 GI 疾病（IBS、克隆氏症、UC）共病患者，來自 UC Health Data Warehouse 與 NIH All of Us Research Program</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">時間序列分析：首次診斷順序（6個月緩衝期）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">抑鬱症先診斷 vs. GI 疾病先診斷，分層於三種 GI 亞型</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">雙向風險比（HR）、各亞型首發診斷比例、抗憂鬱劑使用對後續 GI 疾病的關聯</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>大規模真實世界證據跨資料庫驗證，明確 IBS 為抑鬱症先行最顯著亞型，直接指導臨床篩檢時機與整合照護模式設計。</p>
+      <div class="paper-tags"><span class="tag">Gut-Brain Axis</span><span class="tag">Depression</span><span class="tag">Epidemiology</span><span class="tag">EHR</span><span class="tag">Subtype Specificity</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42727524/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.22s">
+      <div class="paper-header">
+        <span class="rank-badge">#3</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h3 class="paper-title-zh">超越慢性壓力：每日壓力與腸躁症症狀的關聯</h3>
+      <p class="paper-title-en">Beyond Chronic Stress: Daily Stress Is Associated With Symptoms in Irritable Bowel Syndrome</p>
+      <p class="one-liner">357 例 Rome IV IBS 患者 7 天 EMA 監測發現：瞬間壓力與症狀同步關聯，且午後壓力預測傍晚症狀加重（p=0.002）、午後症狀預測傍晚壓力升高（p=0.04），凸顯當下壓力管理介入的時間窗口價值。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">357 例成人 Rome IV IBS 患者，RCT 基線期招募</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">生態瞬間評估（EMA），每日 3 次測量瞬間壓力與症狀嚴重度，持續 7 天</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">個體內部：高於個人常態的壓力時點 vs. 低壓力時點；午後 vs. 晚間/翌晨時段交互作用</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">瞬間症狀嚴重度、壓力-症狀雙向預測關係（多層次模型調整慢性壓力與基線症狀）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>首次以高時間解析度 EMA 量化日常生活中壓力-症狀雙向動態關係，精確定位午後-傍晚為介入關鍵窗口，直接支援數位健康即時干擾設計。</p>
+      <div class="paper-tags"><span class="tag">Gut-Brain Axis</span><span class="tag">Stress</span><span class="tag">Ecological Momentary Assessment</span><span class="tag">Daily Dynamics</span><span class="tag">Psychophysiology</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42150709/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.28s">
+      <div class="paper-header">
+        <span class="rank-badge">#4</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h3 class="paper-title-zh">利福昔明對決低 FODMAP 飲食：腸躁症症狀預後與微生物群變化的隨機對照試驗</h3>
+      <p class="paper-title-en">A Randomized Trial of Rifaximin vs Low Fermentable Oligosaccharides, Disaccharides, Monosaccharides, and Polyols Diet for Symptom Outcomes and Microbiome Changes in Irritable Bowel Syndrome</p>
+      <p class="one-liner">65 例 IBS-D 隨機分組 5 週：低 FODMAP 與利福昔明改善腹痛、腹脹、IBS-SSS 程度相當（p&lt;0.0001），但菌群預測指標截然不同——低 FODMAP 回應者基線糖分解菌較少，利福昔明回應者富集短鏈脂肪酸/膽酸代謝菌，非回應者則富集蛋白分解菌。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">65 例腹瀉優勢型 IBS（IBS-D）成人</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">低 FODMAP 飲食（LFD）5 週 vs. 利福昔明 5 週</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">LFD vs. 利福昔明；回應者（腹痛/腹脹≥30%改善）vs. 非回應者</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">平均每日腹痛/腹脹評分變化、IBS-SSS、Bristol 糞便分類、呼氣試驗、16S rRNA 菌群排序（基線、第 2、4、5 週）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>頭對頭 RCT 確立兩大一線療法療效非劣效性，並發現截然不同的基線菌群預測生物標記，為精準醫療決策提供關鍵機制證據，雖需外部驗證但臨床轉譯潛力極高。</p>
+      <div class="paper-tags"><span class="tag">Microbiome</span><span class="tag">Diet / Nutrition</span><span class="tag">Pharmacotherapy</span><span class="tag">RCT</span><span class="tag">Precision Medicine</span><span class="tag">Biomarkers</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42025708/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.33999999999999997s">
+      <div class="paper-header">
+        <span class="rank-badge">#5</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">丁酸鹽與棕櫚酸乙醇胺：探討其代謝潛能解釋腸躁症臨床改善機制，來自隨機安慰劑對照試驗數據</h3>
+      <p class="paper-title-en">Butyrate and palmitoylethanolamide: Exploring their metabolic potential in explaining clinical improvement in irritable bowel syndrome patients, data from a randomised, placebo-controlled trial</p>
+      <p class="one-liner">44 例 IBS-D/M 交叉試驗：BP 3:1（丁酸鈉:PEA）顯著改善腹脹(p=0.02)、腸鳴(p=0.014)、噁心(p=0.03)，IBS-SSS 數值下降未達顯著(p=0.07)；菌群分類組成不變，但功能組學揭示甲硫胺酸/SAM 生物合成路徑富集，支持功能性微生物組介導機制。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">44 例腹瀉優勢或混合型 IBS 成人，完成 2x2 交叉設計（各 6 週療程、洗脫期）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">BP 3:1（丁酸鈉合棕櫚酸乙醇胺複方）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑，雙盲交叉設計</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腹脹、腸鳴、噁心評分、IBS-SSS、腸滲透性、糞便 16S rRNA 與 PICRUSt2 功能預測、安全性</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>機制研究設計優良（雙盲交叉+功能組學），證實症狀改善與微生物代謝功能重編程而非菌群組成改變相關，為後生元療法提供機制證據，但樣本小、IBS-SSS 主要終點未達顯著、屬探索性研究，臨床應用仍待大型試驗驗證。</p>
+      <div class="paper-tags"><span class="tag">Microbiome</span><span class="tag">Postbiotics</span><span class="tag">Butyrate</span><span class="tag">PEA</span><span class="tag">Mechanism</span><span class="tag">Functional Metagenomics</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/43063611/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.4s">
+      <div class="paper-header">
+        <span class="rank-badge">#6</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">腸躁症個體化心理療法：PIONEER-IBS 先導隨機對照試驗結果</h3>
+      <p class="paper-title-en">Personalized psychotherapy in irritable bowel syndrome: results from a pilot randomized controlled trial (PIONEER-IBS)</p>
+      <p class="one-liner">79 例 IBS 依症狀動態模式分配 EMDR 或腸導向催眠（GDH）個體化/反向個體化/TAU：依從率 73%，個體化與反向個體化組次要指標無顯著差異，但兩介入組身體症狀負擔（SSS-8）均顯著改善，驗證方案可行性，但個體化分派優勢與 EMDR 特定亞型療效仍待大型試驗驗證。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">79 例 IBS 患者（基線 IBS-SSS 314±81），完成 7 週症狀日記後隨機分組</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">依症狀動態模式分配：EMDR 或 GDH（個體化分配 vs. 反向個體化分配）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">個體化分配 vs. 反向個體化分配 vs. 優化常規治療（TAU）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要：方案可行性（完成≥5/7 次）；次要：T2（介入後）、T3（3個月追蹤）胃腸與心理社會指標變化</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>創新個體化心理療法分派框架並驗證可行性，但先導試驗樣本小、未檢出個體化分派優於反向分派、EMDR 在 IBS 療效仍屬初探，臨床推廣需更大型確證性試驗。</p>
+      <div class="paper-tags"><span class="tag">Psychological Treatment</span><span class="tag">Personalized Medicine</span><span class="tag">EMDR</span><span class="tag">Gut-Directed Hypnotherapy</span><span class="tag">Pilot RCT</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42837716/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.45999999999999996s">
+      <div class="paper-header">
+        <span class="rank-badge">#7</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">坦納帕羅在先前使用或未使用 IBS-C 處方藥物患者中的療效：第三期臨床試驗事後分析</h3>
+      <p class="paper-title-en">Efficacy of Tenapanor in Patients With or Without Prior Use of IBS-C Prescription Medications: A Post-hoc Analysis of Phase 3 Clinical Trials</p>
+      <p class="one-liner">T3MPO-1/2 合併分析 600 例坦納帕羅治療患者：無論先前是否使用過 linaclotide/lubiprostone，複合回應率均顯著優於安慰劑（先前用藥組 42.3% vs 18.8%，p=0.038；未用藥組 31.2% vs 21.3%，p&lt;0.001），支持坦納帕羅作為二線療法臨床效用。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">IBS-C 成人，來自 T3MPO-1（12 週）與 T3MPO-2（26 週）第三期試驗合併數據，坦納帕羅組 600 例</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">坦納帕羅 雙倍日劑量 12 週</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">先前使用過 IBS-C 處方藥（linaclotide/lubiprostone，n=26）vs. 從未使用（n=574）；坦納帕羅 vs. 安慰劑</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">前 12 週複合回應率（每週 CSBM 增加≥1 且腹痛評分下降≥30%，≥6/12 週達成）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>大型三期試驗事後分析提供真實世界相關證據：坦納帕羅對先前治療失敗患者仍有效，支持臨床定序決策，但事後分析設計、先前用藥組樣本極小（n=26）、非預先設定主要終點，證據等級受限。</p>
+      <div class="paper-tags"><span class="tag">Pharmacotherapy</span><span class="tag">IBS-C</span><span class="tag">Tenapanor</span><span class="tag">Treatment Sequencing</span><span class="tag">Post-hoc Analysis</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42859374/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.52s">
+      <div class="paper-header">
+        <span class="rank-badge">#8</span>
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">針刺對照假非穴位針刺治療腸躁症：系統性回顧與藥物分析</h3>
+      <p class="paper-title-en">Acupuncture Versus Sham Non-Acupoint Acupuncture for Irritable Bowel Syndrome: A Systematic Review and Meta-Analysis</p>
+      <p class="one-liner">12 項 RCT（1105 例）藥物分析：真針刺優於假非穴位針刺，回應率 RR 1.61 (95%CI 1.25-2.07)、治療末症狀嚴重度 SMD 0.79 (0.30-1.28)、追蹤期 SMD 0.70 (0.22-1.18)、生活品質 SMD 0.36 (0.01-0.71)；但異質性高（I² 77-86%），敏感性分析僅確認回應率與治療末症狀結果穩健，證據確定性低，需大型高質量試驗確認。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">IBS 成人患者（12 項 RCT，1105 例）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">真針刺治療</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假非穴位針刺對照</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">回應率、總症狀嚴重度（治療末/追蹤）、生活品質</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>最新藥物分析確認針刺對 IBS 有特定療效（優於假針刺），但高異質性、低證據確定性、多為小樣本試驗，臨床建議等級仍屬條件性推薦，需作為輔助療法而非主流一線選項。</p>
+      <div class="paper-tags"><span class="tag">Complementary Therapy</span><span class="tag">Acupuncture</span><span class="tag">Meta-Analysis</span><span class="tag">Sham Control</span><span class="tag">Symptom Relief</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42413705/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">📚 其他相關文獻</div>
+    
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#8a7a6a">低實用</span>
+      </div>
+      <h4 class="paper-title-zh">IgG 引導排除飲食治療成人腸躁症的證據圖譜：系統性範疇回顧</h4>
+      <p class="paper-title-en">Mapping the Evidence on IgG-Based Elimination Diets for the Management of Irritable Bowel Syndrome in Adults: A Systematic Scoping Review</p>
+      <p class="one-liner">13 研究（935 例）範疇回顧：IgG 引導排除飲食與胃腸症狀、生活品質、腸外症狀改善相關，但研究設計異質性大、盲法與偏倚風險高、多重排除食物有營養風險，需嚴謹 RCT 驗證真實療效。</p>
+      <div class="paper-tags"><span class="tag">Diet / Nutrition</span><span class="tag">IgG</span><span class="tag">Elimination Diet</span><span class="tag">Scoping Review</span><span class="tag">Food Hypersensitivity</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/41578453/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h4 class="paper-title-zh">探索腸躁症患者對結構化低 FODMAP 飲食的體驗與期待：質性研究</h4>
+      <p class="paper-title-en">Exploring the Experiences and Expectations of a Structured Low Fermentable Oligo-, Di-, Monosaccharide and Polyol Diet in People with Irritable Bowel Syndrome: A Qualitative Investigation</p>
+      <p class="one-liner">17 例 IBS 患者半結構訪談：低 FODMAP 飲食各階段期待與體驗差異大，需大量規劃投入導致認知情感負擔，個人脈絡因素（過往經驗、心理因素）影響依從與成功認知，強調以人為中心的支持策略。</p>
+      <div class="paper-tags"><span class="tag">Diet / Nutrition</span><span class="tag">Low FODMAP</span><span class="tag">Qualitative Research</span><span class="tag">Patient Experience</span><span class="tag">Adherence</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42586418/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#8a7a6a">低實用</span>
+      </div>
+      <h4 class="paper-title-zh">兒童青少年憂鬱症的詮釋偏誤：系統性回顧與藥物分析</h4>
+      <p class="paper-title-en">Interpretation biases in child and youth depression: a systematic review and meta-analysis</p>
+      <p class="one-liner">30 研究藥物分析：兒童青少年憂鬱症與詮釋偏誤呈中度相關（r=0.34），類似成人發現；縱向與實驗證據有限，建議納入更年幼/重度患者與驗證量表的未來研究。</p>
+      <div class="paper-tags"><span class="tag">Depression</span><span class="tag">Cognitive Bias</span><span class="tag">Pediatric</span><span class="tag">Meta-Analysis</span><span class="tag">Psychology</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42789086/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h4 class="paper-title-zh">腸躁症機器學習疾病負擔指數開發與內部驗證：多中心橫斷面研究</h4>
+      <p class="paper-title-en">Development and internal validation of a machine learning-based disease burden index for irritable bowel syndrome: a multicentre cross-sectional study</p>
+      <p class="one-liner">多中心研究開發 IBS-BI：Rome IV 合格組症狀、身心共病、生活品質均較差；LCA 辨識四種負擔表型（高症狀、低症狀、身體化優勢、心理共病）；機器學習建立互動計算器，但僅內部驗證，需外部隊列與前瞻研究確認臨床效用。</p>
+      <div class="paper-tags"><span class="tag">Machine Learning</span><span class="tag">Disease Burden</span><span class="tag">Phenotyping</span><span class="tag">Rome Criteria</span><span class="tag">Clinical Tool</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42622375/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Not specified</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h4 class="paper-title-zh">探討慢性重疊疼痛狀況對合併吸菸 IBS 患者尼古丁依賴、戒菸挑戰與內向化心理病理的影響</h4>
+      <p class="paper-title-en">Exploring the role of chronic overlapping pain conditions on smoking dependence, cessation challenges, and internalizing psychopathology among individuals with irritable bowel syndrome who smoke</p>
+      <p class="one-liner">263 例合併每日吸菸的 IBS 患者：慢性重疊疼痛狀況（COPC）數量越多，菸癮嚴重度、戒菸障礙感知、戒斷困難、憂鬱嚴重度顯著升高（焦慮趨勢未達顯著），凸顯累積疼痛共病加劇菸癮維持迴路，臨床需整合評估。</p>
+      <div class="paper-tags"><span class="tag">Comorbidity</span><span class="tag">Chronic Overlapping Pain Conditions</span><span class="tag">Smoking</span><span class="tag">Cessation</span><span class="tag">Depression</span><span class="tag">Central Sensitization</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42496840/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">📊 主題分布</div>
+    
+    <div class="topic-row">
+      <span class="topic-name">Gut-Brain Axis</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:100%"></div>
+      </div>
+      <span class="topic-count">4</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Microbiome</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:75%"></div>
+      </div>
+      <span class="topic-count">3</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Diet / Nutrition</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:75%"></div>
+      </div>
+      <span class="topic-count">3</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Pharmacotherapy</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:75%"></div>
+      </div>
+      <span class="topic-count">3</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Psychological Treatment</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:50%"></div>
+      </div>
+      <span class="topic-count">2</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Pain / Sensitization</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:50%"></div>
+      </div>
+      <span class="topic-count">2</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Comorbidity</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:50%"></div>
+      </div>
+      <span class="topic-count">2</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Pediatric IBS</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:25%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Sleep / Stress</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:25%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Complementary Therapy</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:25%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Precision Medicine</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:25%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Epidemiology</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:25%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Exercise / Lifestyle</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:0%"></div>
+      </div>
+      <span class="topic-count">0</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Clinical Guidelines</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:0%"></div>
+      </div>
+      <span class="topic-count">0</span>
+    </div>
+  </section>
+
+  
+  <section class="section keywords-section">
+    <div class="section-title" style="justify-content:center">🏷️ 今日關鍵詞</div>
+    <span class="keyword-chip">Gut-Brain Axis</span> <span class="keyword-chip">Microbiome</span> <span class="keyword-chip">Low FODMAP Diet</span> <span class="keyword-chip">Rifaximin</span> <span class="keyword-chip">Depression Comorbidity</span> <span class="keyword-chip">Daily Stress Dynamics</span> <span class="keyword-chip">Personalized Psychotherapy</span> <span class="keyword-chip">Tenapanor</span> <span class="keyword-chip">Postbiotics</span> <span class="keyword-chip">Pediatric DGBI</span>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="https://www.leepsyclinic.com/" target="_blank" rel="noopener">🏥 李政洋身心診所</a>
+      <a class="footer-link" href="https://blog.leepsyclinic.com/" target="_blank" rel="noopener">📬 訂閱電子報</a>
+      <a class="footer-link" href="https://buymeacoffee.com/CYlee" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+    </div>
+<p class="footer-text">Powered by PubMed + NVIDIA Nemotron · <a href="https://github.com/u8901006/irritable-bowel-syndrome">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
