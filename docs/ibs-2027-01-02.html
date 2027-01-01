@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>IBS 文獻日報 · 2027年1月1日（週五）</title>
+<meta name="description" content="腸躁症（IBS）每日研究文獻自動摘要報告 - 2027年1月1日">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --surface: #fffaf2;
+    --line: #d8c5ab;
+    --text: #2b2118;
+    --muted: #766453;
+    --accent: #8c4f2b;
+    --accent-soft: #ead2bf;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%);
+    color: var(--text);
+    font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; }
+  .header { text-align: center; margin-bottom: 40px; animation: fadeDown 0.6s ease; }
+  .logo { font-size: 52px; margin-bottom: 12px; }
+  h1 { font-size: 26px; color: var(--text); margin-bottom: 4px; font-weight: 700; }
+  .date-line { color: var(--accent); font-size: 15px; font-weight: 500; }
+  .report-meta { display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+  .section { margin-bottom: 48px; animation: fadeUp 0.6s ease both; }
+  .section-title {
+    font-size: 18px; font-weight: 700; color: var(--accent);
+    padding-bottom: 10px; margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px; margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(61,36,15,0.06);
+    animation: fadeUp 0.6s ease both;
+  }
+  .summary-card p { font-size: 15px; line-height: 1.8; }
+
+  .paper-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; padding: 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(61,36,15,0.06);
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(61,36,15,0.1); }
+  .top-pick { border-left: 4px solid var(--accent); }
+  .other-paper { border-left: 4px solid var(--line); }
+
+  .paper-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .rank-badge {
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px;
+  }
+  .journal-badge {
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500;
+    padding: 2px 10px; border-radius: 20px;
+  }
+  .utility-badge {
+    color: #fff; font-size: 11px; font-weight: 600;
+    padding: 2px 10px; border-radius: 20px;
+  }
+
+  .paper-title-zh { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.5; }
+  .paper-title-en { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-style: italic; line-height: 1.4; }
+  .one-liner { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pico-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; }
+  .pico-label {
+    background: var(--accent); color: #fff; font-weight: 700;
+    min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+    flex-shrink: 0;
+  }
+  .pico-text { line-height: 1.5; }
+
+  .utility-reason { font-size: 13px; color: var(--muted); margin-bottom: 12px; padding: 8px 12px; background: rgba(140,79,43,0.05); border-radius: 8px; }
+
+  .paper-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tag {
+    background: rgba(140,79,43,0.08); color: var(--accent); font-size: 12px;
+    padding: 2px 10px; border-radius: 12px; font-weight: 500;
+  }
+
+  .paper-link {
+    display: inline-block; color: var(--accent); font-size: 13px;
+    text-decoration: none; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .paper-link:hover { color: var(--text); }
+
+  .topic-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .topic-name { min-width: 140px; font-size: 13px; text-align: right; color: var(--muted); }
+  .topic-bar-container { flex: 1; height: 20px; background: rgba(140,79,43,0.08); border-radius: 10px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 10px; transition: width 0.6s ease; }
+  .topic-count { min-width: 24px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+  .keywords-section { text-align: center; }
+  .keyword-chip {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: 13px; padding: 4px 14px; border-radius: 20px;
+    margin: 4px; font-weight: 500;
+  }
+
+  .footer {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--line); text-align: center;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .footer-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 8px 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; transition: all 0.2s;
+  }
+  .footer-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .footer-text { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .footer-text a { color: var(--muted); text-decoration: none; }
+  .footer-text a:hover { color: var(--accent); }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 600px) {
+    .container { padding: 40px 16px 24px; }
+    .pico-grid { grid-template-columns: 1fr; }
+    .topic-name { min-width: 100px; font-size: 12px; }
+    .footer-links { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo">🫁</div>
+    <h1>IBS 文獻日報</h1>
+    <p class="date-line">2027年1月1日（週五）</p>
+    <div class="report-meta">
+      <span>📊 9 篇文獻</span>
+      <span>⭐ TOP 7 篇精選</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">📋 每日趨勢總結</div>
+    <div class="summary-card">
+      <p>本日文獻聚焦於 IBS 生物標誌物的標準化診斷（Rome V、MCP）、物理活動的保護效應、纖維補充的具體效益、腸道微生物組在 IBS 機制中的角色以及個人化飲食介入的長期效果。其中，關於低 FODMAP 饮食與微生物導向飲食 12 個月 follow-up 的比較研究作為最具臨床意義的亮點脫穎而出。</p>
+    </div>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">⭐ TOP 精選論文</div>
+    
+    <article class="paper-card top-pick" style="animation-delay:0.1s">
+      <div class="paper-header">
+        <span class="rank-badge">#1</span>
+        <span class="journal-badge">Randomized Controlled Trial</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h3 class="paper-title-zh">腸躁症微生物導向個人化飲食與低 FODMAP 饮食長期臨床與菌群影響：12個月隨機對照試驗 follow-up</h3>
+      <p class="paper-title-en">Long-term microbiome and clinical effects of a microbiome-guided personalized diet versus low-FODMAP diet in irritable bowel syndrome: A 12-month follow-up randomized controlled trial.</p>
+      <p class="one-liner">與低 FODMAP 饮食隨訪視回症狀惡化不同，微生物導向個人化飲食在 12 個月維持症狀改善，響應率顯著更高（62.5% vs 34.5%），並帶來菌群多樣性持續增益。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Rome IV 符合標準的成年 IBS 病患</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">微生物導向個人化飲食</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">標準低 FODMAP 饮食</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">IBS-SSS 症狀分數、IBS-QOL 體質生活質、HADS 焦慮/抑鬱分數；菌群 alpha/beta 多樣性變化</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>提供長期 follow-up 資料，證明個人化飲食優於低 FODMAP 饮食維持效果，對 IBS 綜合管理具有高實用價值。</p>
+      <div class="paper-tags"><span class="tag">Diet/Nutrition</span><span class="tag">Microbiome</span><span class="tag">Long-term outcome</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42623122/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.16s">
+      <div class="paper-header">
+        <span class="rank-badge">#2</span>
+        <span class="journal-badge">Educational Review</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">基於案例的常見器官-腦相互作用疾病診斷演算法與多維臨床畫像：使用 Rome V 準則</h3>
+      <p class="paper-title-en">Case-Based Diagnostic Algorithms and Multidimensional Clinical Profiles for Common Disorders of Gut-Brain Interaction using Rome V Criteria.</p>
+      <p class="one-liner">提出 Rome V Multidimensional Clinical Profile 框架，整合診斷、臨床修飾因子、生活影響、心理社會因子及生理生物標誌，實現 IBS 等 DGBI 的整體評估與個案管理。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">患有功能性腸胃疾病（功性消化不良、IBS、慢性腹痛）者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Rome V Multidimensional Clinical Profile 評估工具</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統僅依賴診斷演算法</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提升診斷精準度、治療決策個體化、患者生活品質與症狀管理改善</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>作為教育性綜述具潛力，但需臨床實證驗證其在繁重門診中是否能實際減少診斷錯誤與改善患者預後。</p>
+      <div class="paper-tags"><span class="tag">Diagnosis</span><span class="tag">Rome V</span><span class="tag">Clinical Guidelines</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42479504/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.22s">
+      <div class="paper-header">
+        <span class="rank-badge">#3</span>
+        <span class="journal-badge">Observational Study</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">體育活動與腸躁症在 All of Us 研究項目的關聯</h3>
+      <p class="paper-title-en">Associations Between Physical Activity and Irritable Bowel Syndrome in the All of Us Research Program.</p>
+      <p class="one-liner">利用 Fitbit 客觀量測顯示，最高每日步數、積極分鐘與最高最大心率組別的 IBS 罕見機率顯著降低（約 18-28%），而久坐時間最高組別機率顯著增加（24%）。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">來自 All of Us 研究項目的成年人（n=43,967）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">高水準物理活動（步數、積極分鐘、最大心率）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">低水準物理活動/久坐組別</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">IBS 診斷 prevalence 降低；證實客觀活動量與 IBS 之負向關聯。</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>為觀察性研究，僅顯示關聯而非因果，但作為 IBS 生活方式干預的徵證據具有中等實用性。</p>
+      <div class="paper-tags"><span class="tag">Exercise/Lifestyle</span><span class="tag">Epidemiology</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42043274/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.28s">
+      <div class="paper-header">
+        <span class="rank-badge">#4</span>
+        <span class="journal-badge">Systematic Review &amp; Meta-Analysis</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">IBS 膳食纖維補充系統綮評與隨機對照試驗 meta-analysis</h3>
+      <p class="paper-title-en">Fiber Supplementation in Irritable Bowel Syndrome: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.</p>
+      <p class="one-liner">纖維補充整體提升臨床響應率（52% vs 44%），其中木質殼殍顯示特定效益（RR 1.53）；然而對總體 GI 症狀量顯著改善的證據不足，惟β-甘露壩寡糖有特定效果。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成年 IBS 病患</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">纖維補充（木質殼殍、飼青木、藍藿木聚糖等）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑對照</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">臨床響應率提升；總體 GI 症狀量無顯著差異（部分菌群有效）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>證實纖維補充整體有效，木質殼殍為首選，但對症改善有限，臨床上需根據 IBS 亞型與患者耐受性選擇。</p>
+      <div class="paper-tags"><span class="tag">Pharmacotherapy/Dietary Fiber</span><span class="tag">Meta-Analysis</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42600900/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.33999999999999997s">
+      <div class="paper-header">
+        <span class="rank-badge">#5</span>
+        <span class="journal-badge">Basic Research</span>
+        <span class="utility-badge" style="background:#8a7a6a">低實用</span>
+      </div>
+      <h3 class="paper-title-zh">腸桿菌在小鼠 IBS 模型中透過調節腸道嘌呤代謝與促進巨噬細胞激活發揮致病角色</h3>
+      <p class="paper-title-en">Fusobacterium nucleatum plays a pathogenic role in a murine model of irritable bowel syndrome by modulating intestinal purine metabolism and promoting mast cell activation.</p>
+      <p class="one-liner">證實 Fusobacterium nucleatum 透過重編腸道嘌呤代謝、增加尿酸產生來激活巨噬細胞，進而誘發 IBS 類症狀，提供 F. nucleatum 陽性 IBS 患者潛在治療靶點。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">小鼠 IBS 模型（ABX 處理或無菌小鼠）</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">F. nucleatum 增殖或阻斷嘌呤代謝</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組（無 F. nucleatum 或代謝阻斷）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">誘發 IBS 類症狀（腎絡敏感性、糞便水分、GI 運送速度）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>僅為小鼠模型研究，尚無臨床證據，但機制發現極具創新性，指向未來潛在的微生物治療方向。</p>
+      <div class="paper-tags"><span class="tag">Microbiome</span><span class="tag">Mechanism</span><span class="tag">Animal Study</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/41605881/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.4s">
+      <div class="paper-header">
+        <span class="rank-badge">#6</span>
+        <span class="journal-badge">Computational Modeling</span>
+        <span class="utility-badge" style="background:#9f7a2e">中實用</span>
+      </div>
+      <h3 class="paper-title-zh">量化微生物組代謝互補性以評估精準化腸菌移植療法</h3>
+      <p class="paper-title-en">Metagenome-scale modeling to assess microbiome metabolic complementarity for precision microbiota transplantation therapies.</p>
+      <p class="one-liner">利用代謝模型預測 FMT 後菌群組成，發現代謝小區隔互補性高的供者菌群定植率較高，並可預測 IBS-D/M 患者之短鏈脂肪酸、硫代謝與氣體代謝變化。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">IBS-D/M 患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">代謝互補性導向的供者篩選（MICOM 模型）</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統供者篩選方式</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測 FMT 後菌群組成、短鏈脂肪酸/硫/氣體代謝變化；識別 super-donors</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>理論與模型極具創新性，但 FMT 在 IBS 之臨床應用仍處於實驗階段，需更多臨床驗證才具實用性。</p>
+      <div class="paper-tags"><span class="tag">Microbiome</span><span class="tag">FMT</span><span class="tag">Precision Medicine</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42683728/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card top-pick" style="animation-delay:0.45999999999999996s">
+      <div class="paper-header">
+        <span class="rank-badge">#7</span>
+        <span class="journal-badge">Materials Science</span>
+        <span class="utility-badge" style="background:#8a7a6a">低實用</span>
+      </div>
+      <h3 class="paper-title-zh">微波 3D 列print 淀粉-脂質複合物作為緩慢發酵膳食材質以調節腸道菌群</h3>
+      <p class="paper-title-en">Microwave 3D-Printed Starch-Lipid Composites as Slowly Fermentable Dietary Materials for Gut Microbiome Modulation.</p>
+      <p class="one-liner">製得緩慢發酵淀粉-脂質複合物（DS-TO），在 IBS-D 小鼠模型中減少血清血清素、緩解腹瀉、延長 GI 運送並抑制 Rikenella，顯示潛在為功能性飲食材質。</p>
+      
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">IBS-D 小鼠模型</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">DS-TO 緩慢發酵淀粉-脂質複合物</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">一般纖維（如 inulin）</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">降低血清血清素、腹瀉緩解、GI 運送延長、粒性變化（Bacteroides↑、Rikenella↓）</span></div>
+      </div>
+      <p class="utility-reason"><strong>臨床意義：</strong>屬於前期材料研究，尚無臨床人體試驗，但概念創新，可能未來成為功能性食品成分。</p>
+      <div class="paper-tags"><span class="tag">Diet/Nutrition</span><span class="tag">Microbiome</span><span class="tag">Animal Study</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/43196530/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">📚 其他相關文獻</div>
+    
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Review</span>
+        <span class="utility-badge" style="background:#8a7a6a">低實用</span>
+      </div>
+      <h4 class="paper-title-zh">膳食多酚在自閉症光譜障礙腸道問題管理中的潛在角色</h4>
+      <p class="paper-title-en">The potential role of dietary polyphenols in the management of gastrointestinal issues in autism spectrum disorder.</p>
+      <p class="one-liner">探討多酚（如 resveratrol、quercetin、curcumin）透過抗氧化、抗炎與神經調節機制改善 ASD 合併 GI 問題的理論基礎，惟直接臨床證據仍不足。</p>
+      <div class="paper-tags"><span class="tag">Microbiome-Gut-Brain Axis</span><span class="tag">Polyphenols</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42955268/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+
+    <article class="paper-card other-paper">
+      <div class="paper-header">
+        <span class="journal-badge">Randomized Controlled Trial</span>
+        <span class="utility-badge" style="background:#5a7a3a">高實用</span>
+      </div>
+      <h4 class="paper-title-zh">腸躁症微生物導向個人化飲食與低 FODMAP 饮食長期臨床與菌群影響：12個月隨機對照試驗 follow-up</h4>
+      <p class="paper-title-en">Long-term microbiome and clinical effects of a microbiome-guided personalized diet versus low-FODMAP diet in irritable bowel syndrome: A 12-month follow-up randomized controlled trial.</p>
+      <p class="one-liner">已列入 top_picks，此處僅作補充。</p>
+      <div class="paper-tags"><span class="tag">Diet/Nutrition</span><span class="tag">Microbiome</span></div>
+      <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/42623122/" target="_blank" rel="noopener">查看 PubMed 原文 →</a>
+    </article>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-title">📊 主題分布</div>
+    
+    <div class="topic-row">
+      <span class="topic-name">Diet / Nutrition</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:100%"></div>
+      </div>
+      <span class="topic-count">5</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Microbiome</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:100%"></div>
+      </div>
+      <span class="topic-count">5</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Gut-Brain Axis</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:80%"></div>
+      </div>
+      <span class="topic-count">4</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Clinical Guidelines/Diagnosis</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:40%"></div>
+      </div>
+      <span class="topic-count">2</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Animal Mechanisms</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:40%"></div>
+      </div>
+      <span class="topic-count">2</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Exercise / Lifestyle</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:20%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Pharmacotherapy</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:20%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Precision Medicine/FMT</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:20%"></div>
+      </div>
+      <span class="topic-count">1</span>
+    </div>
+
+    <div class="topic-row">
+      <span class="topic-name">Psychological/Therapy</span>
+      <div class="topic-bar-container">
+        <div class="topic-bar" style="width:0%"></div>
+      </div>
+      <span class="topic-count">0</span>
+    </div>
+  </section>
+
+  
+  <section class="section keywords-section">
+    <div class="section-title" style="justify-content:center">🏷️ 今日關鍵詞</div>
+    <span class="keyword-chip">Irritable Bowel Syndrome</span> <span class="keyword-chip">Rome V</span> <span class="keyword-chip">Microbiome</span> <span class="keyword-chip">Fiber Supplementation</span> <span class="keyword-chip">Physical Activity</span> <span class="keyword-chip">Low FODMAP Diet</span> <span class="keyword-chip">Dietary Polyphenols</span> <span class="keyword-chip">Fusobacterium nucleatum</span> <span class="keyword-chip">Metagenome Modeling</span> <span class="keyword-chip">Personalized Diet</span>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="https://www.leepsyclinic.com/" target="_blank" rel="noopener">🏥 李政洋身心診所</a>
+      <a class="footer-link" href="https://blog.leepsyclinic.com/" target="_blank" rel="noopener">📬 訂閱電子報</a>
+      <a class="footer-link" href="https://buymeacoffee.com/CYlee" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+    </div>
+<p class="footer-text">Powered by PubMed + NVIDIA Nemotron · <a href="https://github.com/u8901006/irritable-bowel-syndrome">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
